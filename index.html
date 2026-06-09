@@ -6,20 +6,21 @@
 <title>MarleenKookt — Homepage redesign (CRO concept)</title>
 <style>
   :root{
-    --green-900:#163A2A;
-    --green-800:#1F4D38;
-    --green-700:#2C6049;
-    --cream:#FBF6EC;
-    --cream-2:#F2E8D6;
-    --kraft:#C9A87C;
-    --kraft-d:#A9854F;
-    --accent:#8FB95A;        /* natural fresh green (Marleen-warm answer to Frive lime) */
-    --accent-d:#6E9A3E;
-    --cta:#E0703A;           /* warm terracotta CTA, high contrast on green/cream */
-    --cta-d:#C65C2C;
-    --ink:#2A2520;
-    --muted:#6B6358;
-    --line:#E7DDC9;
+    --green-900:#34340c;     /* deep olive — dark banners/footer */
+    --green-800:#4a4911;     /* tweede contrastkleur — donkere secties */
+    --green-700:#5b5a18;
+    --cream:#e9edc9;         /* achtergrond — zacht sage */
+    --cream-2:#dde2b0;        /* iets dieper sage voor afwisselende secties */
+    --kraft:#999a36;          /* contrastkleur voor banners/badges */
+    --kraft-d:#6f7020;
+    --accent:#999a36;         /* contrastkleur — icoon-cirkels */
+    --accent-d:#6f7020;       /* donkerder olijf voor tekst op licht */
+    --accent-l:#c3c95e;       /* licht olijf voor accenttekst op donkere vlakken */
+    --cta:#561f1e;            /* knop — diep maroon */
+    --cta-d:#3f1614;
+    --ink:#2c2b1a;
+    --muted:#5f5d42;
+    --line:#cbd197;
     --serif:Georgia,'Times New Roman',Times,serif;
   }
   *{box-sizing:border-box}
@@ -44,11 +45,11 @@
 
   /* promo bar */
   .promo{background:var(--green-900);color:#fff;text-align:center;font-size:14.5px;padding:9px 16px}
-  .promo b{color:var(--accent)}
+  .promo b{color:var(--accent-l)}
   .promo a{color:#fff;border-bottom:1px solid rgba(255,255,255,.5)}
 
   /* header */
-  header{position:sticky;top:0;z-index:50;background:rgba(251,246,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  header{position:sticky;top:0;z-index:50;background:rgba(233,237,201,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
   .logo{font-size:25px;font-weight:bold;color:var(--green-800);letter-spacing:.3px}
   .logo span{font-style:italic;font-weight:normal;color:var(--kraft-d)}
@@ -66,7 +67,7 @@
           padding:8px 14px;border-radius:999px;font-size:14px;margin-bottom:18px;width:fit-content}
   .stars .s{color:#FFC861;letter-spacing:2px}
   .hero-card h1{font-size:48px;margin-bottom:20px}
-  .hero-card h1 .it{color:var(--accent)}
+  .hero-card h1 .it{color:var(--accent-l)}
   .ticks{list-style:none;padding:0;margin:0 0 26px}
   .ticks li{display:flex;gap:12px;align-items:flex-start;margin:11px 0;font-size:17px}
   .tick{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--green-900);
@@ -122,7 +123,7 @@
   .why-photo img{width:100%;height:100%;object-fit:cover}
   .why-body{padding:48px 44px}
   .why-body h2{font-size:34px;margin-bottom:8px}
-  .why-body h2 .it{color:var(--accent)}
+  .why-body h2 .it{color:var(--accent-l)}
   .why-body .lead{color:rgba(255,255,255,.8);margin:0 0 26px;font-size:16px}
   .benefits{list-style:none;padding:0;margin:0 0 28px}
   .benefits li{display:flex;gap:14px;align-items:flex-start;margin:15px 0;font-size:16.5px}
@@ -173,7 +174,7 @@
   .final .fp img{width:100%;height:100%;object-fit:cover}
   .final .fb{padding:48px 44px;display:flex;flex-direction:column;justify-content:center}
   .final h2{font-size:34px;margin-bottom:14px}
-  .final h2 .it{color:var(--accent)}
+  .final h2 .it{color:var(--accent-l)}
   .final p{color:rgba(255,255,255,.85);margin:0 0 24px;font-size:16px}
 
   /* newsletter + footer */
@@ -196,7 +197,7 @@
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--green-900);
               padding:12px 16px;display:none;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -6px 20px rgba(0,0,0,.2)}
   .sticky-cta .txt{color:#fff;font-size:13px}
-  .sticky-cta .txt b{color:var(--accent);display:block;font-size:14px}
+  .sticky-cta .txt b{color:var(--accent-l);display:block;font-size:14px}
   .sticky-cta .btn{padding:12px 20px;font-size:15px}
 
   /* CRO notes overlay */
@@ -341,7 +342,7 @@
     <div class="why">
       <div class="why-photo"><img src="img/family.jpg" alt="Eten met liefde bereid"></div>
       <div class="why-body">
-        <div class="eyebrow" style="color:var(--accent)">waarom Marleen</div>
+        <div class="eyebrow" style="color:var(--accent-l)">waarom Marleen</div>
         <h2>Eten om van te <span class="it">genieten</span></h2>
         <p class="lead">Net als thuis, maar dan door een chef. We geven elk gerecht de tijd die het verdient.</p>
         <ul class="benefits">
