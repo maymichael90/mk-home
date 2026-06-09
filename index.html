@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarleenKookt — Homepage redesign (CRO concept)</title>
+<style>
+  :root{
+    --green-900:#163A2A;
+    --green-800:#1F4D38;
+    --green-700:#2C6049;
+    --cream:#FBF6EC;
+    --cream-2:#F2E8D6;
+    --kraft:#C9A87C;
+    --kraft-d:#A9854F;
+    --accent:#8FB95A;        /* natural fresh green (Marleen-warm answer to Frive lime) */
+    --accent-d:#6E9A3E;
+    --cta:#E0703A;           /* warm terracotta CTA, high contrast on green/cream */
+    --cta-d:#C65C2C;
+    --ink:#2A2520;
+    --muted:#6B6358;
+    --line:#E7DDC9;
+    --serif:Georgia,'Times New Roman',Times,serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--serif);color:var(--ink);background:var(--cream);line-height:1.5;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  .it{font-style:italic;font-weight:normal}
+  h1,h2,h3{line-height:1.1;margin:0}
+  .eyebrow{font-style:italic;color:var(--accent-d);font-size:15px;letter-spacing:.3px}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:10px;border:none;border-radius:999px;
+       font-family:var(--serif);font-weight:bold;cursor:pointer;font-size:17px;padding:15px 26px;transition:.15s}
+  .btn-cta{background:var(--cta);color:#fff}
+  .btn-cta:hover{background:var(--cta-d)}
+  .btn-ghost{background:transparent;color:var(--green-800);border:2px solid var(--green-800)}
+  .btn-ghost:hover{background:var(--green-800);color:#fff}
+  .btn .arr{font-weight:bold}
+  .note{display:block;font-size:13px;color:var(--muted);font-style:italic;margin-top:8px}
+
+  /* promo bar */
+  .promo{background:var(--green-900);color:#fff;text-align:center;font-size:14.5px;padding:9px 16px}
+  .promo b{color:var(--accent)}
+  .promo a{color:#fff;border-bottom:1px solid rgba(255,255,255,.5)}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(251,246,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{font-size:25px;font-weight:bold;color:var(--green-800);letter-spacing:.3px}
+  .logo span{font-style:italic;font-weight:normal;color:var(--kraft-d)}
+  .nav-links{display:flex;gap:26px;font-size:16px}
+  .nav-links a:hover{color:var(--accent-d)}
+  .nav-right{display:flex;align-items:center;gap:18px}
+  .login{font-size:15px}
+  .burger{display:none;font-size:26px;background:none;border:none;cursor:pointer;color:var(--green-800)}
+
+  /* hero */
+  .hero{padding:38px 0 26px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:stretch}
+  .hero-card{background:var(--green-800);color:#fff;border-radius:26px;padding:40px 38px;display:flex;flex-direction:column;justify-content:center}
+  .stars{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);
+          padding:8px 14px;border-radius:999px;font-size:14px;margin-bottom:18px;width:fit-content}
+  .stars .s{color:#FFC861;letter-spacing:2px}
+  .hero-card h1{font-size:48px;margin-bottom:20px}
+  .hero-card h1 .it{color:var(--accent)}
+  .ticks{list-style:none;padding:0;margin:0 0 26px}
+  .ticks li{display:flex;gap:12px;align-items:flex-start;margin:11px 0;font-size:17px}
+  .tick{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--green-900);
+        display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:bold;margin-top:1px}
+  .hero-offer{margin-top:14px;font-size:14px;color:rgba(255,255,255,.85)}
+  .founder{display:flex;align-items:center;gap:12px;margin-top:22px;border-top:1px solid rgba(255,255,255,.15);padding-top:18px}
+  .founder img{width:46px;height:46px;border-radius:50%;border:2px solid var(--accent)}
+  .founder div{font-size:14px;color:rgba(255,255,255,.9)}
+  .hero-photo{border-radius:26px;overflow:hidden;min-height:420px;background:var(--cream-2)}
+  .hero-photo img{width:100%;height:100%;object-fit:cover}
+
+  /* trust strip */
+  .trust{background:var(--cream-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .trust-row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:18px 0;text-align:center}
+  .trust-row div{font-size:15px;color:var(--green-800)}
+  .trust-row b{display:block;font-size:18px}
+
+  /* sections */
+  section.block{padding:62px 0}
+  .sec-head{text-align:center;max-width:680px;margin:0 auto 38px}
+  .sec-head h2{font-size:38px;margin-bottom:12px}
+  .sec-head h2 .it{color:var(--kraft-d)}
+  .sec-head p{color:var(--muted);font-size:18px;margin:0}
+
+  /* menu cards */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.15s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,40,30,.10)}
+  .card-img{position:relative;aspect-ratio:4/3;background:var(--cream-2)}
+  .card-img img{width:100%;height:100%;object-fit:cover}
+  .badge{position:absolute;top:12px;left:12px;background:var(--green-800);color:#fff;font-size:12.5px;
+         padding:6px 12px;border-radius:999px;display:flex;gap:6px;align-items:center}
+  .card-body{padding:18px 20px 22px}
+  .card-body h3{font-size:20px;margin-bottom:6px}
+  .card-body p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+  .pill{display:inline-block;background:var(--cream-2);color:var(--green-800);font-size:13px;padding:5px 11px;border-radius:999px}
+  .center{text-align:center;margin-top:36px}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .step .ph{aspect-ratio:16/11;overflow:hidden;background:var(--cream-2)}
+  .step .ph img{width:100%;height:100%;object-fit:cover}
+  .step .sb{padding:20px 22px 24px}
+  .step .n{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--green-900);
+           align-items:center;justify-content:center;font-weight:bold;margin-bottom:10px}
+  .step h3{font-size:21px;margin-bottom:6px}
+  .step p{margin:0;color:var(--muted);font-size:15px}
+
+  /* why / benefits */
+  .why{background:var(--green-900);color:#fff;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+  .why-photo{min-height:100%;background:var(--green-800)}
+  .why-photo img{width:100%;height:100%;object-fit:cover}
+  .why-body{padding:48px 44px}
+  .why-body h2{font-size:34px;margin-bottom:8px}
+  .why-body h2 .it{color:var(--accent)}
+  .why-body .lead{color:rgba(255,255,255,.8);margin:0 0 26px;font-size:16px}
+  .benefits{list-style:none;padding:0;margin:0 0 28px}
+  .benefits li{display:flex;gap:14px;align-items:flex-start;margin:15px 0;font-size:16.5px}
+  .bi{flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--green-900);
+      display:flex;align-items:center;justify-content:center;font-size:18px}
+
+  /* comparison */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:760px;margin:0 auto;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}
+  .compare .col{padding:26px 26px 30px}
+  .compare .col.them{background:var(--cream-2)}
+  .compare .col h3{font-size:20px;margin-bottom:16px}
+  .compare ul{list-style:none;padding:0;margin:0}
+  .compare li{display:flex;gap:10px;margin:11px 0;font-size:15.5px}
+  .x{color:#B9514A;font-weight:bold}
+  .v{color:var(--accent-d);font-weight:bold}
+  .compare .them h3{color:var(--muted)}
+
+  /* big stat */
+  .stat{background:var(--kraft);color:var(--green-900);text-align:center;border-radius:24px;padding:46px 20px}
+  .stat .big{font-size:54px;font-weight:bold;line-height:1}
+  .stat .big .it{color:#fff}
+  .stat p{margin:10px 0 0;font-size:18px}
+
+  /* testimonials */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .quote{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+  .quote .qs{color:#FFC861;letter-spacing:2px;margin-bottom:10px}
+  .quote p{font-style:italic;margin:0 0 14px;font-size:15.5px}
+  .quote .who{font-size:13.5px;color:var(--muted)}
+
+  /* media */
+  .media{text-align:center}
+  .media .logos{display:flex;flex-wrap:wrap;gap:38px;justify-content:center;align-items:center;margin-top:8px;opacity:.7}
+  .media .logos span{font-size:20px;color:var(--muted);font-style:italic}
+
+  /* faq */
+  .faq{max-width:760px;margin:0 auto}
+  .q{border-bottom:1px solid var(--line)}
+  .q button{width:100%;text-align:left;background:none;border:none;font-family:var(--serif);font-size:18px;
+            padding:18px 0;cursor:pointer;display:flex;justify-content:space-between;gap:16px;color:var(--ink)}
+  .q .a{max-height:0;overflow:hidden;transition:.25s;color:var(--muted);font-size:15.5px}
+  .q.open .a{max-height:240px;padding-bottom:18px}
+  .q .ic{color:var(--accent-d);font-weight:bold;flex:0 0 auto}
+
+  /* final cta */
+  .final{background:var(--green-800);color:#fff;border-radius:28px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+  .final .fp{min-height:340px;background:var(--green-700)}
+  .final .fp img{width:100%;height:100%;object-fit:cover}
+  .final .fb{padding:48px 44px;display:flex;flex-direction:column;justify-content:center}
+  .final h2{font-size:34px;margin-bottom:14px}
+  .final h2 .it{color:var(--accent)}
+  .final p{color:rgba(255,255,255,.85);margin:0 0 24px;font-size:16px}
+
+  /* newsletter + footer */
+  .news{text-align:center;padding:54px 0}
+  .news h2{font-size:30px;margin-bottom:8px}
+  .news p{color:var(--muted);margin:0 0 20px}
+  .news form{display:flex;gap:10px;max-width:440px;margin:0 auto}
+  .news input{flex:1;padding:14px 16px;border:1px solid var(--line);border-radius:999px;font-family:var(--serif);font-size:15px}
+  footer{background:var(--green-900);color:rgba(255,255,255,.85);padding:50px 0 30px}
+  .fcols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:30px}
+  footer h4{color:#fff;font-size:16px;margin:0 0 12px}
+  footer ul{list-style:none;padding:0;margin:0}
+  footer li{margin:8px 0;font-size:14.5px}
+  footer a:hover{color:var(--accent)}
+  .flogo{font-size:24px;font-weight:bold;color:#fff}
+  .flogo span{font-style:italic;color:var(--kraft)}
+  .copy{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-top:18px;font-size:13px;color:rgba(255,255,255,.6)}
+
+  /* sticky mobile cta */
+  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--green-900);
+              padding:12px 16px;display:none;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -6px 20px rgba(0,0,0,.2)}
+  .sticky-cta .txt{color:#fff;font-size:13px}
+  .sticky-cta .txt b{color:var(--accent);display:block;font-size:14px}
+  .sticky-cta .btn{padding:12px 20px;font-size:15px}
+
+  /* CRO notes overlay */
+  .notes-toggle{position:fixed;right:18px;bottom:18px;z-index:70;background:var(--ink);color:#fff;border:none;
+                border-radius:999px;padding:13px 20px;font-family:var(--serif);font-size:14px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .cro-note{display:none;background:#FFF7DE;border:1px solid #E9D89A;border-left:5px solid var(--cta);
+            border-radius:10px;padding:14px 16px;margin:18px auto 0;max-width:1100px;font-size:14px;color:#5b4a2a}
+  .cro-note b{color:var(--cta-d)}
+  body.notes-on .cro-note{display:block}
+
+  /* responsive */
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-photo{min-height:300px;order:-1}
+    .hero-card h1{font-size:38px}
+    .cards,.steps,.quotes{grid-template-columns:1fr}
+    .trust-row{grid-template-columns:1fr 1fr}
+    .why,.final{grid-template-columns:1fr}
+    .why-photo,.final .fp{min-height:240px}
+    .compare{grid-template-columns:1fr}
+    .nav-links,.login{display:none}
+    .burger{display:block}
+    .sticky-cta{display:flex}
+    .sec-head h2{font-size:30px}
+    .stat .big{font-size:40px}
+  }
+</style>
+</head>
+<body>
+
+<!-- PROMO BAR -->
+<div class="promo">
+  Probeer je <b>eerste week</b> &mdash; stel vandaag je weekmenu samen &nbsp;·&nbsp; <a href="#">Bestel nu →</a>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="wrap nav">
+    <button class="burger" onclick="document.body.classList.toggle('menu-open')">☰</button>
+    <div class="logo">Marleen <span>kookt</span></div>
+    <nav class="nav-links">
+      <a href="#menu">Weekmenu</a>
+      <a href="#hoe">Zo werkt het</a>
+      <a href="#waarom">Waarom Marleen</a>
+      <a href="#faq">Prijzen</a>
+    </nav>
+    <div class="nav-right">
+      <a class="login" href="#">Inloggen</a>
+      <a class="btn btn-cta" href="#" style="padding:11px 20px;font-size:15px">Kies je gerechten</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-card">
+      <div class="stars"><span class="s">★★★★★</span> 4.8 · 40.000+ gezinnen · Google &amp; Trustpilot</div>
+      <h1>De allerlekkerste gerechten.<br><span class="it">Zonder te koken.</span></h1>
+      <ul class="ticks">
+        <li><span class="tick">✓</span> In een paar minuten op tafel, met 250 gr. groenten per gerecht</li>
+        <li><span class="tick">✓</span> Geen troep: geen e-nummers, minimaal zout, vet &amp; suiker</li>
+        <li><span class="tick">✓</span> Elke week nieuwe keuzes, vers bereid en thuisbezorgd</li>
+      </ul>
+      <a class="btn btn-cta" href="#">Kies je eerste gerechten <span class="arr">→</span></a>
+      <div class="hero-offer">Stel vandaag je weekmenu samen · je zit nergens aan vast</div>
+      <div class="founder">
+        <img src="img/family.jpg" alt="Marleen">
+        <div><b>Marleen</b> &nbsp;·&nbsp; al 15 jaar gewaardeerd met een 4.8</div>
+      </div>
+    </div>
+    <div class="hero-photo"><img src="img/hero.jpg" alt="Gezin krijgt MarleenKookt bezorgd"></div>
+  </div>
+  <div class="cro-note"><b>HERO — wat veranderde &amp; waarom.</b> Rating + klanten­aantal (40.000+) staan nu prominent ín de hero, net als Frive's Trustpilot-badge — dit is de sterkste vertrouwens-trigger en stond bij jou verstopt. De CTA krijgt één opvallende kleur (terracotta) met hoog contrast, zoals Frive's oranje knop. Een echte foto van je doelgroep (gezin) i.p.v. alleen productfoto's maakt de emotionele belofte direct tastbaar.</div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust">
+  <div class="wrap trust-row">
+    <div><b>4.8 ★</b> al 15 jaar</div>
+    <div><b>40.000+</b> gezinnen aan tafel</div>
+    <div><b>Vers bereid</b> geen e-nummers</div>
+    <div><b>In 5 min</b> op tafel</div>
+  </div>
+</div>
+
+<!-- MENU PREVIEW -->
+<section class="block" id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">ontdek</div>
+      <h2>het <span class="it">weekmenu</span></h2>
+      <p>Elke week keuze uit 8 topgerechten, vers bereid door chefs en bezorgd in glazen schalen.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-img"><img src="https://mktg.marleenkookt.nl/webp/landing/maaltijden-pyrex.webp" alt="Gerecht" loading="lazy">
+          <div class="badge">★ Topbeoordeeld</div></div>
+        <div class="card-body"><h3>Stoofpotje met seizoens­groenten</h3><p>Saus die urenlang sudderde, eigen kruidenmix.</p><span class="pill">250 gr groenten</span></div>
+      </div>
+      <div class="card">
+        <div class="card-img"><img src="https://mktg.marleenkookt.nl/webp/landing/maaltijden-pyrex-larger.webp" alt="Gerecht" loading="lazy">
+          <div class="badge">★ Topbeoordeeld</div></div>
+        <div class="card-body"><h3>Verse pasta met huisgemaakte saus</h3><p>Een dag van tevoren gemarineerd, geen pakjes.</p><span class="pill">250 gr groenten</span></div>
+      </div>
+      <div class="card">
+        <div class="card-img"><img src="https://mktg.marleenkookt.nl/webp/landing/cta-homepage-products-mobile.webp" alt="Gerecht" loading="lazy">
+          <div class="badge">★ Nieuw deze week</div></div>
+        <div class="card-body"><h3>Ovenschotel met kruidenkorst</h3><p>Met liefde bereid, klaar in 3 minuten.</p><span class="pill">250 gr groenten</span></div>
+      </div>
+    </div>
+    <div class="center"><a class="btn btn-ghost" href="#">Bekijk het hele weekmenu →</a></div>
+  </div>
+  <div class="cro-note"><b>NIEUW: menu-preview.</b> Je huidige homepage toont geen enkel gerecht — terwijl het eten je product is. Frive's "explore our menu" met smakelijke foto's + "Top Rated"-badges is een topconversie-element. Hier vertaald naar jouw merk: "Topbeoordeeld"-badges + één ambachtsdetail per kaart ("saus die urenlang sudderde") maakt de kwaliteit vóóraf tastbaar — precies je merkuitdaging.</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="block" id="hoe" style="background:var(--cream-2)">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">zo werkt het</div><h2>in <span class="it">drie</span> stappen</h2></div>
+    <div class="steps">
+      <div class="step">
+        <div class="ph"><img src="img/life3.jpg" alt="Kies personen en dagen" loading="lazy"></div>
+        <div class="sb"><span class="n">1</span><h3>Kies personen &amp; dagen</h3><p>Voor hoeveel mensen en hoeveel dagen mag ik koken?</p></div>
+      </div>
+      <div class="step">
+        <div class="ph"><img src="img/life4.jpg" alt="Stel je weekmenu samen" loading="lazy"></div>
+        <div class="sb"><span class="n">2</span><h3>Stel je weekmenu samen</h3><p>Keuze uit 8 topgerechten, plus voor-, na- en kindergerechten.</p></div>
+      </div>
+      <div class="step">
+        <div class="ph"><img src="https://mktg.marleenkookt.nl/webp/landing/maaltijden-pyrex-mobile.webp" alt="Kies je bezorgmoment" loading="lazy"></div>
+        <div class="sb"><span class="n">3</span><h3>Kies je bezorgmoment</h3><p>Jij bepaalt dag, tijdstip en verpakking: glazen schalen met statiegeld of wegwerp.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="cro-note"><b>STAPPEN — visueler.</b> Frive ondersteunt elke stap met een echte foto i.p.v. alleen een icoon. Beeld maakt het proces concreter en geloofwaardiger. Drie stappen i.p.v. tekstblokken verlaagt de drempel.</div>
+</section>
+
+<!-- WHY / BENEFITS -->
+<section class="block" id="waarom">
+  <div class="wrap">
+    <div class="why">
+      <div class="why-photo"><img src="img/family.jpg" alt="Eten met liefde bereid"></div>
+      <div class="why-body">
+        <div class="eyebrow" style="color:var(--accent)">waarom Marleen</div>
+        <h2>Eten om van te <span class="it">genieten</span></h2>
+        <p class="lead">Net als thuis, maar dan door een chef. We geven elk gerecht de tijd die het verdient.</p>
+        <ul class="benefits">
+          <li><span class="bi">♥</span> Elke dag vers bereid met liefde en vakmanschap</li>
+          <li><span class="bi">⏱</span> Sauzen die urenlang sudderen, eigen kruidenmixen</li>
+          <li><span class="bi">🌱</span> Minimaal 250 gram groenten per gerecht</li>
+          <li><span class="bi">✓</span> Geen e-nummers, minder zout, vet &amp; suiker</li>
+          <li><span class="bi">♻</span> Herbruikbare glazen schalen met statiegeld</li>
+          <li><span class="bi">★</span> Al 15 jaar het best beoordeeld met een 4.8</li>
+        </ul>
+        <a class="btn btn-cta" href="#">Kies je eerste gerechten →</a>
+      </div>
+    </div>
+  </div>
+  <div class="cro-note"><b>WAAROM — scanbare USP-lijst.</b> Overgenomen van Frive's "Food to help you thrive": korte, scanbare voordelen met groene icoon-cirkels. Inhoud is jouw merkverhaal (urenlang sudderen, eigen kruidenmixen) zodat ambacht vóóraf tastbaar wordt. NB: ik heb bewust "zonder verplichtingen" weggelaten — dat staat nu wél op je live site terwijl je merkkader zegt dit níét te zeggen. Vervangen door "je zit nergens aan vast".</div>
+</section>
+
+<!-- COMPARISON -->
+<section class="block" style="background:var(--cream-2)">
+  <div class="wrap">
+    <div class="sec-head"><h2>Waarom dit <span class="it">geen</span> kant-en-klaar is</h2><p>Veel gemak wordt in minuten in elkaar gezet. Bij Marleen krijgt een gerecht de tijd die het verdient.</p></div>
+    <div class="compare">
+      <div class="col them">
+        <h3>Kant-en-klaar &amp; box</h3>
+        <ul>
+          <li><span class="x">✕</span> In minuten samengesteld</li>
+          <li><span class="x">✕</span> Vaak e-nummers, veel zout</li>
+          <li><span class="x">✕</span> Zelf koken of opwarmen van fabriekseten</li>
+          <li><span class="x">✕</span> Wegwerpverpakking</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Marleen kookt</h3>
+        <ul>
+          <li><span class="v">✓</span> Vers bereid door chefs, dagelijks</li>
+          <li><span class="v">✓</span> Geen e-nummers, 250 gr groenten</li>
+          <li><span class="v">✓</span> Klaar in minuten, jij hoeft niet te koken</li>
+          <li><span class="v">✓</span> Glazen schalen met statiegeld</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="cro-note"><b>NIEUW: vergelijking.</b> Direct uit je merkkader ("gebruik vergelijking om te tonen wat anderen níét doen"). Differentieert je t.o.v. HelloFresh/maaltijdboxen (je hoeft niet te koken) en kant-en-klaar (jij bent vers &amp; ambachtelijk). Frive doet dit impliciet via "no UPFs"; bij jou is het een sterk, eigen verkoopargument.</div>
+</section>
+
+<!-- BIG STAT -->
+<section class="block">
+  <div class="wrap">
+    <div class="stat">
+      <div class="big">40.000+ gezinnen <span class="it">aan tafel</span></div>
+      <p>Al 15 jaar, elke week opnieuw — hoogst gewaardeerd met een 4.8</p>
+    </div>
+  </div>
+  <div class="cro-note"><b>NIEUW: bewijs-cijfer.</b> Frive gebruikt "20 million meals delivered" als groot sociaal bewijs. Jouw equivalent: 15 jaar + 40.000+ gezinnen. Één groot getal bouwt direct geloofwaardigheid.</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="block" style="background:var(--cream-2)">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">ervaringen</div><h2>wat gezinnen <span class="it">zeggen</span></h2><p>Al 15 jaar hoogst gewaardeerd met 4.8+ op Google en Trustpilot.</p></div>
+    <div class="quotes">
+      <div class="quote"><div class="qs">★★★★★</div><p>"Elke week weer een verrassing en altijd heerlijk. Het koken zelf mis ik echt niet meer."</p><div class="who">Sophie van den Berg · 14 jan 2025</div></div>
+      <div class="quote"><div class="qs">★★★★★</div><p>"Na een drukke dag hoef ik alleen nog op te warmen. Vers, smakelijk en de glazen schalen zijn geweldig."</p><div class="who">Mark de Vries · 3 feb 2025</div></div>
+      <div class="quote"><div class="qs">★★★★★</div><p>"Ons gezin is er dol op. De kinderen eten nu veel meer groenten omdat het zo lekker bereid is."</p><div class="who">Lisa Janssen · 22 mrt 2025</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MEDIA -->
+<section class="block media">
+  <div class="wrap">
+    <div class="eyebrow">in de media</div>
+    <div class="logos">
+      <span>Flow</span><span>de Volkskrant</span><span>Culy</span><span>De Telegraaf</span><span>In de Buurt</span><span>Food Inspiration</span>
+    </div>
+  </div>
+  <div class="cro-note"><b>MEDIA-logo's.</b> Behouden en hoger op de pagina — autoriteit zoals Frive's GQ/Vogue/Times-rij. (Vervang de tekst hier door je bestaande logo-SVG's.)</div>
+</section>
+
+<!-- FAQ -->
+<section class="block" id="faq" style="background:var(--cream-2)">
+  <div class="wrap">
+    <div class="sec-head"><h2>Veelgestelde <span class="it">vragen</span></h2></div>
+    <div class="faq">
+      <div class="q"><button onclick="this.parentNode.classList.toggle('open')">Hoe werkt de eerste week? <span class="ic">+</span></button><div class="a">Je stelt je eerste weekmenu samen en kunt het rustig proberen. Wijzigen of stoppen kan vóór donderdag 23:59. Je zit nergens aan vast.</div></div>
+      <div class="q"><button onclick="this.parentNode.classList.toggle('open')">Uit hoeveel gerechten kan ik kiezen? <span class="ic">+</span></button><div class="a">Elke week keuze uit 8 topgerechten, plus voor-, na-, kindergerechten en ontbijt. Kiezen kan tot donderdag 23:59.</div></div>
+      <div class="q"><button onclick="this.parentNode.classList.toggle('open')">Kan ik pauzeren of stoppen? <span class="ic">+</span></button><div class="a">Ja, op elk moment met één klik. Jij bepaalt wanneer je bestelt.</div></div>
+      <div class="q"><button onclick="this.parentNode.classList.toggle('open')">Hoe werkt het statiegeld op de glazen schalen? <span class="ic">+</span></button><div class="a">Je kiest glazen schalen met statiegeld (herbruikbaar en stijlvol) of wegwerp voor extra gemak. Lege schalen lever je weer in.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="block">
+  <div class="wrap">
+    <div class="final">
+      <div class="fb">
+        <h2>Ontdek mijn <span class="it">aanpak</span></h2>
+        <p>Vers gekookt door chefs, bezorgd in glazen schalen en klaar in 3 minuten. Topkwaliteit op tafel, ontspanning in huis.</p>
+        <a class="btn btn-cta" href="#" style="width:fit-content">Kies je eerste gerechten →</a>
+        <span class="note" style="color:rgba(255,255,255,.7)">Stel vandaag je weekmenu samen · je zit nergens aan vast</span>
+      </div>
+      <div class="fp"><img src="img/life3.jpg" alt="MarleenKookt aan tafel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="news">
+  <div class="wrap">
+    <h2>Blijf op de <span class="it">hoogte</span></h2>
+    <p>Ontvang recepten, tips en het nieuwe weekmenu in je inbox.</p>
+    <form onsubmit="return false">
+      <input type="email" placeholder="E-mailadres" aria-label="E-mailadres">
+      <button class="btn btn-cta" type="submit">Aanmelden</button>
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div>
+        <div class="flogo">Marleen <span>kookt</span></div>
+        <p style="font-size:14px;max-width:260px">Verse, kant-en-klare gezinsgerechten, bezorgd in glazen schalen.</p>
+      </div>
+      <div><h4>Informatie</h4><ul><li><a href="#">Zo werkt het</a></li><li><a href="#">Bezorggebied</a></li><li><a href="#">Allergenen</a></li><li><a href="#">Recensies</a></li></ul></div>
+      <div><h4>Abonnement</h4><ul><li><a href="#">Prijzen</a></li><li><a href="#">Weekmenu</a></li><li><a href="#">Cadeaubon</a></li><li><a href="#">Blog</a></li></ul></div>
+      <div><h4>Over ons</h4><ul><li><a href="#">Over Marleen</a></li><li><a href="#">Werken bij</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="copy">© 2026 MarleenKookt — concept redesign t.b.v. CRO. Niet de live site.</div>
+  </div>
+</footer>
+
+<!-- STICKY MOBILE CTA -->
+<div class="sticky-cta">
+  <div class="txt"><b>Stel je weekmenu samen</b>je zit nergens aan vast</div>
+  <a class="btn btn-cta" href="#">Kies je gerechten</a>
+</div>
+
+<!-- CRO NOTES TOGGLE -->
+<button class="notes-toggle" onclick="document.body.classList.toggle('notes-on');this.textContent=document.body.classList.contains('notes-on')?'✕ Verberg CRO-notities':'📝 Toon CRO-notities'">📝 Toon CRO-notities</button>
+
+</body>
+</html>
